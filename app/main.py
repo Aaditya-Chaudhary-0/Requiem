@@ -1,6 +1,6 @@
 from fastapi import FastAPI,requests,status,HTTPException
 
-healthy = False
+healthy = True
 app = FastAPI()
 
 @app.get ("/health")
@@ -12,3 +12,11 @@ def health():
         )
     
     return{"status":"ok"}
+
+@app.post("/toggle{state}")
+def toggle(status : bool):
+    
+    global healthy 
+    healthy = status
+
+    return {"healthy":healthy}
